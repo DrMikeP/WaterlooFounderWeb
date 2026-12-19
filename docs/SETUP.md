@@ -126,7 +126,7 @@ Free for well over the number of members we expect.
 1. Firebase console → **App Check** → register the web app with **reCAPTCHA Enterprise**.
    Claude will give exact values when we get there.
 
-### L. Anthropic API key for the AI host (Phase 8)
+### L. Anthropic API key for Goose, the AI host (Phase 6b)
 
 1. Create an account at <https://platform.claude.com> (the Claude Console; separate from a
    claude.ai subscription) and add a payment method.

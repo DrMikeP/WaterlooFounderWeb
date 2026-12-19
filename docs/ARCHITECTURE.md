@@ -92,6 +92,16 @@ Alternatives to evaluate with real data: ForceAtlas2 (graphology) instead of d3-
 the base layout, and LineSets or KelpFusion (thin coloured lines linking a company's
 members instead of filled areas) for dense views.
 
+### 2.2 Embeds
+
+- Route `/embed?view=...` renders only the map (no header, no sign-in) from the same public
+  `graph.json` snapshot, so embeds add almost no load: the snapshot is CDN-cached.
+- Firebase Hosting headers allow framing (`Content-Security-Policy: frame-ancestors *`)
+  **only** for `/embed`; every other route forbids framing.
+- The snippet is an `<iframe>` with a small optional script that resizes it.
+- Hosting/CDN caching plus per-referrer counters in a Function give basic rate limiting and
+  the "which sites embed us" admin list.
+
 Alternatives considered for the graph: **Cytoscape.js** (great, but compound nodes allow
 only one parent, while people belong to several companies), **Sigma.js** (WebGL, best for
 10k+ nodes, but custom hulls are harder), **react-force-graph** (quick start, less control
@@ -204,6 +214,9 @@ Auth itself, and we customize its template and sender domain.
 - The system prompt (persona, code of conduct, guardrails) is stable and **prompt-cached**.
 - Refusal handling: check `stop_reason` and use the API's server-side `fallbacks` option.
 - The API key lives in Secret Manager as `ANTHROPIC_API_KEY`.
+- **Import my history** (`importHistory` callable, members only): the pasted text goes to
+  Claude with a structured-output schema (list of roles) and a tool to look up existing
+  companies; the function returns proposals only and writes nothing.
 - Cost ballpark at Opus 5.5 rates ($4 / $20 per million input/output tokens): screening a
   post is roughly 1–2¢, an `@goose` answer a few cents. For a board with ~20 posts a day,
   that's about **$10–20/month**. The monthly budget in `aiHost/config` is a hard stop. If

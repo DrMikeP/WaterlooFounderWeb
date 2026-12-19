@@ -225,7 +225,22 @@ Where they show up:
 - The time-lapse can show counts growing over the years.
 
 Members can hide their stats from the public along with the rest of their profile; there is
-no separate ranking page, to keep it friendly rather than competitive.
+no ranking page for *people*, to keep it friendly rather than competitive.
+
+**Company stats and "Founder factories"**
+
+Companies, unlike people, do get ranked; they enjoy it and it's the most shareable view.
+
+| Stat | Meaning |
+|---|---|
+| **Alumni** | People on the map who worked there |
+| **Founder factory score** | Companies founded by its alumni (direct spin-outs) |
+| **Family size** | All companies descended from it, across generations (spin-outs of spin-outs) |
+
+- Shown on every company card and in the Company family filter.
+- A public **Founder factories** page: a sortable leaderboard (by score or family size,
+  filterable by sector and era), each row opening that company's family on the map. This
+  doubles as the **list view** for phones: companies and people as scannable lists.
 
 **What visitors see about each person:** name, photo, headline (optional), companies and
 roles, connections, LinkedIn link. **Never** email or private fields.
@@ -309,6 +324,15 @@ zoomed in or when a company is selected.
 Members can also edit **unclaimed profiles they created**, and **company pages** where they
 are a founder. Admins can edit anything.
 
+### 4.5b Import my history (seeding helper)
+
+To make entering a career fast, a member can paste the text of their own LinkedIn
+"Experience" section (copied by them; we never scrape LinkedIn). **Goose** turns it into a
+list of proposed roles: company, title, founder/employee, start and end years. It matches
+companies already on the map and proposes new ones. Nothing is saved until the member
+reviews each row (edit, accept, or drop). Hire links ("who hired you") are still added by
+hand, since they aren't in the text.
+
 ### 4.6 Member directory
 
 Members-only page: searchable list/grid of members with photo, name, companies, LinkedIn
@@ -366,6 +390,25 @@ except obvious spam, and a moderator can undo that with one click.
   account); if reached, it pauses and tells the admins.
 - The privacy page says that board posts are processed by an AI provider (Anthropic) for
   moderation and hosting.
+
+### 4.10 Embeddable map
+
+A live, read-only copy of the public map that other sites can drop into a page with one
+line of code, like a YouTube embed.
+
+- An **"Embed"** button on any public map view (e.g. "everything that came out of PixStream",
+  "robotics founders since 2010") gives a short snippet to paste.
+- Shows only public data: names, photos, LinkedIn links, companies, and the graph. Never
+  emails, the board, unconfirmed links, or members-only tags.
+- **Live**: updates as members update their profiles. Carries a small "Powered by Waterloo
+  Roots · join the network" link.
+- The host site can choose the preset view and filters, a light/dark theme, and whether the
+  time-lapse autoplays.
+- Opt-outs apply everywhere: anyone hidden from the public map is hidden from every embed,
+  and people not yet on the site show as name only.
+- Uses: Communitech, Velocity, UW, Laurier and local VCs showing ecosystem growth; a company
+  showing its own family tree on its careers page ("our alumni founded 12 companies").
+- Admins can see which sites embed the map and block one if needed.
 
 ## 5. Photos and LinkedIn
 

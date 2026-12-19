@@ -88,6 +88,18 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] Code of conduct pinned post
 - [ ] Notification preferences; instant and daily digest emails; unsubscribe links
 
+## Phase 6b: Seeding sprint (before the soft launch)
+
+Goal: the map looks full and accurate on the day the first invitations go out.
+
+- [ ] **(DrMike)** Anthropic API key in Secret Manager (SETUP.md §L), moved up from Phase 8
+- [ ] "Import my history": paste LinkedIn Experience text → Goose proposes roles → member
+      reviews and saves (`importHistory` function)
+- [ ] Admin bulk tools: CSV import of companies and rosters, quick "add person + roles" form
+- [ ] **(DrMike)** Pick ~5 founders from different company families for a sprint session;
+      together enter histories and hire links (target: 100+ people, 30+ companies)
+- [ ] Data-quality pass: merge duplicates, fill founded years, check sectors
+
 ## Phase 7: Network (alumni) tier
 
 - [ ] `/network` self sign-up with App Check; claim unclaimed profiles
@@ -99,7 +111,7 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 
 ## Phase 8: AI host (Goose)
 
-- [ ] **(DrMike)** Anthropic Console account and API key into Secret Manager (SETUP.md §L)
+- [ ] Anthropic API key already set up in Phase 6b
 - [ ] `aiHost/config` in admin console: on/off per duty, instructions, monthly budget
 - [ ] Screening on every post (structured output) → spam auto-hidden, borderline flagged
 - [ ] Welcome posts, weekly conversation starter, long-thread summaries, digest intro
@@ -112,6 +124,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] "How are we connected?" shortest path
 - [ ] Company lineage ("family tree") view and Company family filter
 - [ ] Era slider, Sector/status chips, Open to filter (data fields added in Phase 4)
+- [ ] Company stats (alumni, founder factory score, family size) and the public
+      Founder factories leaderboard / list view
 - [ ] Time-lapse: play/pause/scrub/speed on the Era slider, stable pre-computed layout,
       animated appearance of companies, people and links, event captions, filter-aware,
       reduced-motion fallback
@@ -121,16 +135,22 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] **(DrMike)** Custom domain DNS records, email sender domain DNS records
 - [ ] Backups: scheduled Firestore export to a Storage bucket
 - [ ] Invite the first 10–20 founders, gather feedback (this can happen right after
-      Phase 6; Phases 7–8 don't block a soft launch)
+      Phase 6b; Phases 7–8 don't block a soft launch)
+
+## Phase 10: Embeddable map (right after launch)
+
+- [ ] `/embed` route with view/filter/theme/autoplay parameters, framing allowed only there
+- [ ] "Embed" button that generates the snippet; optional auto-resize script
+- [ ] "Powered by Waterloo Roots · join" link; opt-outs respected
+- [ ] Per-site counters, admin list of embedding sites, block a site
+- [ ] Outreach: offer embeds to Communitech, Velocity, UW, Laurier
 
 ## Later ideas
 
 - Import from LinkedIn (OpenID Connect) for photo and name
 - Time-lapse export to video/GIF; "Year in review" playback
 - 3D / VR "explore" mode (see PRODUCT_SPEC "3D and VR explore mode")
-- Bulk CSV import of historical company rosters (admin)
-- Stats page: most prolific "founder factories", spin-out counts
-- Embeddable graph widget for Communitech / Velocity / UW newsletters
+- **On hold:** "Mentored" and "Invested in" link types (Endeavor's multiplier-effect idea)
 
 ## How we'll work
 
