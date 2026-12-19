@@ -1,0 +1,100 @@
+# Build plan
+
+Each phase ends with something deployed and clickable. Phases are sized as roughly one
+focused working session each with Claude doing the coding and DrMike reviewing PRs.
+Items marked **(DrMike)** need you; everything else Claude can do once access is set up.
+Full click-by-click instructions for the (DrMike) items are in [SETUP.md](SETUP.md).
+
+## Phase 0: Accounts and cloud setup (mostly DrMike, ~1 hour)
+
+- [ ] **(DrMike)** Enable billing (Blaze) and add Firebase to the `waterloofounderweb` project
+- [ ] **(DrMike)** Create Firestore, Storage, enable Auth email-link sign-in, register the web app
+- [ ] **(DrMike)** Run the Cloud Shell bootstrap script for GitHub deploys (Workload Identity)
+- [ ] **(DrMike)** Add the GitHub repository variables it prints
+- [ ] **(DrMike)** Answer the open questions in PRODUCT_SPEC.md §8 (defaults are fine to start)
+- [ ] Review and merge this planning PR
+
+## Phase 1: Skeleton and deploy pipeline
+
+Goal: a "hello world" page live at `https://waterloofounderweb.web.app`, deployed automatically.
+
+- [ ] Vite + React + TS app in `web/`, Tailwind, React Router, lint/format/test setup
+- [ ] `firebase.json`, emulator config, placeholder rules that deny everything
+- [ ] Functions package in `functions/` with one health-check function
+- [ ] GitHub Actions: `ci.yml` (lint, typecheck, unit tests, rules tests) on PRs
+- [ ] GitHub Actions: `deploy.yml` (deploy to live on `main`, preview channel on PRs)
+- [ ] Verify the deploy works end to end
+
+## Phase 2: Data model, seed data, public graph (first "wow" milestone)
+
+Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / VideoLocus network.
+
+- [ ] Shared Zod schemas for Person, Company, Role, Hire
+- [ ] Firestore rules for public collections + rules unit tests
+- [ ] Seed script loading `docs/seed/example-network.json` into emulator and production
+- [ ] `buildPublicGraph` function → `graph.json`
+- [ ] Graph component: d3-force layout, canvas rendering, photos/initials, co-founder and
+      hired-by link styles, company hulls (on-demand), pan/zoom/drag, hover highlight
+- [ ] Person and company side panels; `/p/:slug`, `/c/:slug` deep links
+- [ ] Search box with fly-to
+- [ ] Mobile layout check
+
+**Review checkpoint (DrMike):** does the graph read well? Adjust styles before building on it.
+
+## Phase 3: Sign-in and membership
+
+- [ ] Email-link sign-in page; optional Google sign-in
+- [ ] `beforeUserSignedIn` blocking function and member/admin custom claims
+- [ ] Bootstrap script to make DrMike the first admin member
+- [ ] `people_private` collection + rules (members read)
+- [ ] Signed-in header, account menu, sign-out
+- [ ] Customize Firebase Auth email template
+
+## Phase 4: Profile editing and relationships
+
+- [ ] `/me` profile editor: name, headline, LinkedIn URL (normalized), photo upload with crop
+- [ ] My companies (create/pick company, founder/employee, years)
+- [ ] People I hired / people who hired me (pick existing, or create unclaimed profile)
+- [ ] Confirm/dispute flow for links involving another member (`onLinkWrite`)
+- [ ] Company page editing for founders
+- [ ] Graph rebuild on change; members see unconfirmed links dashed
+
+## Phase 5: Invitations
+
+- [ ] Email provider set up (Resend) with key in Secret Manager **(DrMike creates account/key)**
+- [ ] `/join` form with App Check, `submitJoinRequest`
+- [ ] Voucher email with one-click yes/no (`respondToVouch`)
+- [ ] Admin queue in `/admin` with approve/reject (`decideJoinRequest`)
+- [ ] Invitation email; claim an existing unclaimed profile on first sign-in
+- [ ] Expiry and reminder schedule
+
+## Phase 6: Member directory and message board
+
+- [ ] `/members` directory with emails, search, filters by company
+- [ ] `/board` threads, replies, +1 reactions, Markdown, edit/delete, admin hide
+- [ ] Notification preferences; instant and daily digest emails; unsubscribe links
+
+## Phase 7: Polish and launch
+
+- [ ] "How are we connected?" shortest path
+- [ ] Company lineage ("family tree") view
+- [ ] Admin: merge duplicates, audit log, resolve disputes
+- [ ] Privacy and terms pages; "this is me, remove" flow for unclaimed profiles
+- [ ] Open Graph share images for `/p/:slug`
+- [ ] **(DrMike)** Custom domain DNS records, email sender domain DNS records
+- [ ] Backups: scheduled Firestore export to a Storage bucket
+- [ ] Invite the first 10–20 founders, gather feedback
+
+## Later ideas
+
+- Import from LinkedIn (OpenID Connect) for photo and name
+- Timeline view
+- Bulk CSV import of historical company rosters (admin)
+- Stats page: most prolific "founder factories", spin-out counts
+- Embeddable graph widget for Communitech / Velocity / UW newsletters
+
+## How we'll work
+
+- One branch and PR per phase (or smaller). Every PR gets a live preview URL.
+- `main` is always deployable; merge = deploy.
+- Claude keeps this checklist up to date as phases complete.
