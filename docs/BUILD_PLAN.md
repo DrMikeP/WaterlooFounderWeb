@@ -76,7 +76,7 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 
 ## Phase 6: Member directory and message board
 
-- [ ] `/members` directory with emails, search, filters by company
+- [ ] `/members` directory with emails, search, filters by company, sort by Connections or Roots of
 - [ ] `/board` threads, replies, +1 reactions, Markdown, edit/delete
 - [ ] Moderator role: hide/restore, lock, mute, report button, moderator queue, action log
 - [ ] Code of conduct pinned post
