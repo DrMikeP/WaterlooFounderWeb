@@ -75,10 +75,33 @@ The graph is the home page, full-screen, with a small header (site name, search 
 
 | Element | Look |
 |---|---|
-| Founder / person node | Circular photo (or initials avatar), name label below. Members get a thin accent ring; unclaimed profiles are slightly faded. |
-| Co-founder link | Thick solid line, colored by the company. |
+| Person node | Circle with photo (or initials avatar), name label below. Ring and other details per "Node encodings" below. |
+| Company node (clustered view) | Rounded square with logo, so companies never look like people. |
+| Co-founder link | Thick solid line, colored by the company's sector. |
 | Hired-by link | Thin line with an arrowhead pointing from hirer to hire, grey. |
 | Company bubble | A soft, translucent rounded hull drawn behind everyone who worked at the company (founders and employees), labeled with the company name. |
+
+**Node encodings** (what a person's circle tells you)
+
+| Attribute | Encodes | Detail |
+|---|---|---|
+| **Ring segments** (default on) | Companies founded, colored by each company's sector | One arc per company founded, like a small pie chart around the photo, in founding order clockwise from 12 o'clock. A serial founder across robotics and AI shows, say, two blue arcs and one purple. Hover an arc to see the company; click to jump to it. This replaces a single fill color, which can't show founders in several sectors |
+| **Ring style** (default on) | Tier | Founders: the segmented ring above (they always have at least one company). Network members: thin grey ring. People not yet on the site: dashed grey outline |
+| **Size** (default: Connections) | Connections or Roots of, or off | See "Connection stats" |
+| **Glow** (default on) | "Open to" | Soft halo for anyone open to advising, investing, co-founding, or hiring. Members-only unless the person made their tags public |
+| **Photo vs. initials** | Claimed profile | Natural signal; no extra styling |
+| **Badge** (optional) | Exit, moderator, AI | Small corner icon: exit (a company acquired or IPO'd), moderator shield, and Goose gets a goose icon |
+| **Opacity** (optional) | Recency | People with a current role are solid; those whose last role ended long ago fade slightly. Pairs well with the time-lapse |
+
+Rules:
+- At most 3–4 encodings visible at once, with a small always-visible **legend** that only
+  lists what is currently on.
+- A **"Style by"** menu switches encodings on/off and changes what size and ring color mean
+  (e.g. color ring arcs by company status instead of sector).
+- **Sector filter and multi-sector founders:** a person matches a sector filter if *any* of
+  their companies is in that sector; the matching arcs stay bright and the others dim.
+- Sector colors come from one fixed, colorblind-safe palette (8–10 sectors max, the rest
+  grouped as "Other"), and every color also has a text label in the legend and tooltips.
 
 **Interactions**
 

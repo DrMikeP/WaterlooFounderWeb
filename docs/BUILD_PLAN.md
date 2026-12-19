@@ -37,6 +37,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
       hired-by link styles, company hulls (on-demand), pan/zoom/drag, hover highlight
 - [ ] Person and company side panels; `/p/:slug`, `/c/:slug` deep links
 - [ ] Connection stats in the snapshot and on cards; "Size nodes by"; "Most connected" list
+- [ ] Node encodings: sector-colored ring segments per company founded, tier ring styles,
+      "Open to" glow, badges, legend, "Style by" menu (glow and sector colors need Phase 4 tags)
 - [ ] Search box with fly-to
 - [ ] Filter framework: fade-not-remove, filters stored in the URL, reset, presets
 - [ ] Company cluster nodes when zoomed out, expand on click/zoom
