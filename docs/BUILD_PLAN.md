@@ -59,7 +59,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] My companies (create/pick company, founder/employee, years)
 - [ ] People I hired / people who hired me (pick existing, or create unclaimed profile)
 - [ ] Confirm/dispute flow for links involving another member (`onLinkWrite`)
-- [ ] Company page editing for founders (incl. sector tags and status)
+- [ ] Company page editing for founders (incl. sector tags, status, founded and exit years)
+- [ ] Nudge for start/end years on roles (feeds the time-lapse)
 - [ ] "Open to" tags on profiles
 - [ ] Graph rebuild on change; members see unconfirmed links dashed
 
@@ -104,6 +105,9 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] "How are we connected?" shortest path
 - [ ] Company lineage ("family tree") view and Company family filter
 - [ ] Era slider, Sector/status chips, Open to filter (data fields added in Phase 4)
+- [ ] Time-lapse: play/pause/scrub/speed on the Era slider, stable pre-computed layout,
+      animated appearance of companies, people and links, event captions, filter-aware,
+      reduced-motion fallback
 - [ ] Admin: merge duplicates, audit log, resolve disputes
 - [ ] Privacy and terms pages; "this is me, remove" flow for unclaimed profiles
 - [ ] Open Graph share images for `/p/:slug`
@@ -115,7 +119,7 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 ## Later ideas
 
 - Import from LinkedIn (OpenID Connect) for photo and name
-- Timeline view
+- Time-lapse export to video/GIF; "Year in review" playback
 - Bulk CSV import of historical company rosters (admin)
 - Stats page: most prolific "founder factories", spin-out counts
 - Embeddable graph widget for Communitech / Velocity / UW newsletters

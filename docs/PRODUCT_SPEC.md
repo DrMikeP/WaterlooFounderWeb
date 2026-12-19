@@ -100,12 +100,40 @@ get busy because people belong to several companies. We address this three ways:
 2. **Company lineage view ("family tree").** Companies are the nodes; an arrow X → Y means
    someone from X founded Y. Sized by number of people. This is the clearest picture of how
    Waterloo's ecosystem spawned itself (PixStream → VideoLocus, Aeryon → Clearpath, Avidbots).
-3. **Timeline view (later).** Horizontal time axis, each person a lane, company tenures as
-   bars. Good for telling the story chronologically.
+3. **Time-lapse (animated history).** Press play and watch the ecosystem grow, year by
+   year. See below.
 
 Recommendation: ship the **people graph with on-demand bubbles** first, add the **company
-lineage view** right after (it is cheap once the data exists), and treat the timeline as a
-stretch goal.
+lineage view** right after (it is cheap once the data exists), then the **time-lapse**.
+
+**Time-lapse view**
+
+A play button on the Era slider turns the map into an animation of Waterloo's history.
+
+- A large year counter ticks forward (about one second per year by default).
+- **Companies** appear in their founding year as a bubble or cluster that grows as people
+  join. Acquired companies get a small badge in the year of the acquisition; closed ones
+  fade to grey.
+- **People** fade in when their first role starts. **Links** draw themselves in: a hire
+  link grows from hirer to hire, and a spin-out arrow sweeps from the parent company to the
+  new one, with a brief pulse so the moment is noticeable.
+- **Captions** in a corner narrate key events as they happen: "2009: Clearpath Robotics
+  founded by Ryan Gariepy and Matt Rendall (ex-Aeryon)".
+- **Stable layout:** the final positions are computed first and every node appears in its
+  final spot, so nothing jumps around as the animation runs.
+- Controls: play/pause, scrub along the timeline, speed (0.5×, 1×, 2×, 4×), and loop.
+- **Works with filters:** play just one company's family, one sector, or your own network
+  ("watch my network grow").
+- **Shareable:** the URL can start the animation at a given year with given filters. Later:
+  export a short video or GIF for LinkedIn posts.
+- **Needs dates.** Undated roles appear in their company's founding year, and profile
+  editing nudges people to add years ("add your start year so you show up in the
+  time-lapse"). Companies without a founded year are listed as "date unknown" and appear at
+  the end.
+- Respects reduced-motion settings (shows a year-by-year slideshow instead).
+
+Bonus idea: a **"Year in review"** playback that only animates the past 12 months of
+additions, which the AI host can post on the board each January.
 
 **Filters and focus** (keeping a large map readable)
 
