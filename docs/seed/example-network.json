@@ -1,0 +1,47 @@
+{
+  "_comment": "Seed data from DrMike's example. LinkedIn URLs are left blank until confirmed; DrMike's own record uses a placeholder name.",
+  "people": [
+    { "id": "drmike",          "name": "DrMike",          "linkedinUrl": "", "status": "member" },
+    { "id": "marc-morin",      "name": "Marc Morin",      "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "brad-siim",       "name": "Brad Siim",       "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "steve-bacso",     "name": "Steve Bacso",     "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "mate-prgin",      "name": "Mate Prgin",      "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "dave-kroetsch",   "name": "Dave Kroetsch",   "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "steffen-lindner", "name": "Steffen Lindner", "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "ryan-gariepy",    "name": "Ryan Gariepy",    "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "pablo-molina",    "name": "Pablo Molina",    "linkedinUrl": "", "status": "unclaimed" },
+    { "id": "matt-rendall",    "name": "Matt Rendall",    "linkedinUrl": "", "status": "unclaimed" }
+  ],
+  "companies": [
+    { "id": "pixstream",  "name": "PixStream" },
+    { "id": "videolocus", "name": "VideoLocus" },
+    { "id": "aeryon",     "name": "Aeryon Labs" },
+    { "id": "clearpath",  "name": "Clearpath Robotics" },
+    { "id": "avidbots",   "name": "Avidbots" }
+  ],
+  "roles": [
+    { "personId": "marc-morin",      "companyId": "pixstream",  "kind": "founder" },
+    { "personId": "brad-siim",       "companyId": "pixstream",  "kind": "founder" },
+    { "personId": "steve-bacso",     "companyId": "pixstream",  "kind": "founder" },
+    { "personId": "drmike",          "companyId": "pixstream",  "kind": "employee" },
+    { "personId": "mate-prgin",      "companyId": "pixstream",  "kind": "employee" },
+    { "personId": "mate-prgin",      "companyId": "videolocus", "kind": "founder" },
+    { "personId": "drmike",          "companyId": "aeryon",     "kind": "founder" },
+    { "personId": "dave-kroetsch",   "companyId": "aeryon",     "kind": "founder" },
+    { "personId": "steffen-lindner", "companyId": "aeryon",     "kind": "founder" },
+    { "personId": "ryan-gariepy",    "companyId": "aeryon",     "kind": "employee" },
+    { "personId": "pablo-molina",    "companyId": "aeryon",     "kind": "employee" },
+    { "personId": "ryan-gariepy",    "companyId": "clearpath",  "kind": "founder" },
+    { "personId": "matt-rendall",    "companyId": "clearpath",  "kind": "founder" },
+    { "personId": "pablo-molina",    "companyId": "avidbots",   "kind": "founder" }
+  ],
+  "hires": [
+    { "hirerId": "marc-morin", "hireeId": "drmike",       "companyId": "pixstream" },
+    { "hirerId": "drmike",     "hireeId": "ryan-gariepy", "companyId": "aeryon" },
+    { "hirerId": "drmike",     "hireeId": "pablo-molina", "companyId": "aeryon" }
+  ],
+  "_unknowns": [
+    "Who at PixStream hired Mate Prgin? (left as an employee role with no hire link)",
+    "VideoLocus and Avidbots co-founders beyond the ones named"
+  ]
+}
