@@ -56,6 +56,42 @@ frontend talks to a thin data layer (`src/data/*`) rather than to Firestore all 
 | Images | Browser-side crop/resize to 400×400 WebP before upload | |
 | Tests | Vitest + React Testing Library; Playwright for a few end-to-end flows | Run against the Firebase Emulator Suite |
 
+### 2.1 Layout: placing people so company bubbles stay clean
+
+This is a known hard problem: drawing overlapping sets on top of a network (an "Euler
+diagram" or "set visualization" over a graph). Finding the *optimal* placement is NP-hard
+(even minimizing edge crossings alone is), so no tool computes a true optimum at this scale.
+Good heuristics get very close for a few hundred to a few thousand people. Our approach:
+
+1. **Company anchors.** Each company gets an invisible anchor node in the simulation. Every
+   person is attached by a spring to the anchor of *each* company they worked at. Spring
+   strength is higher for founders and for longer tenures. Someone who worked at PixStream
+   then founded Aeryon settles between the two, exactly where the bubbles should overlap.
+2. **Company-to-company forces.** Anchors repel each other, but companies that share people
+   (or have a spin-out link) attract in proportion to how many people they share. Related
+   companies end up as neighbors, so overlaps are short and local.
+3. **Keep outsiders out.** A custom force pushes a person away from the centre of any company
+   they did *not* work at when they drift inside its bubble. This is the main fix for messy
+   bubbles.
+4. **Collision.** A collision force stops photos from overlapping.
+5. **Draw the bubbles with Bubble Sets** (Collins et al., 2009; npm `bubblesets-js`). Instead
+   of a plain convex hull, it draws a smooth contour around a company's people that bends
+   around non-members, so a bubble never swallows someone who didn't work there.
+6. **Polish pass.** After the simulation settles, a short local optimization (simulated
+   annealing) nudges nodes to reduce a score: outsiders inside bubbles, bubble overlap area,
+   and link crossings. We also report that score so we can tune the weights on real data.
+7. **Precompute and keep stable.** The layout is computed in the `buildPublicGraph` function
+   (or a Web Worker) and saved in the snapshot, so visitors see a settled map instantly. On
+   updates the simulation starts from the previous positions, so the map doesn't reshuffle
+   when one person is added, and the time-lapse can use the final positions.
+8. **Fallback for heavy overlap.** For people in many companies, or very dense filtered
+   views, bubbles stop being readable. There the clustered view (companies as rounded
+   squares, people orbiting them) takes over.
+
+Alternatives to evaluate with real data: ForceAtlas2 (graphology) instead of d3-force for
+the base layout, and LineSets or KelpFusion (thin coloured lines linking a company's
+members instead of filled areas) for dense views.
+
 Alternatives considered for the graph: **Cytoscape.js** (great, but compound nodes allow
 only one parent, while people belong to several companies), **Sigma.js** (WebGL, best for
 10k+ nodes, but custom hulls are harder), **react-force-graph** (quick start, less control

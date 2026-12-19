@@ -122,7 +122,10 @@ The bubble design works beautifully at 10–50 people. At several hundred, overl
 get busy because people belong to several companies. We address this three ways:
 
 1. **Bubbles on demand.** By default, draw bubbles only for the hovered/selected person's
-   companies, or for the top N companies by size. A toggle shows all.
+   companies, or for the top N companies by size. An **"Always show company bubbles"**
+   toggle draws them all; it switches on automatically when the current filters leave a
+   small view (roughly 15 companies or 150 people or fewer) and is remembered in the URL.
+   How people are placed so bubbles stay clean is described in ARCHITECTURE.md §2.1.
 2. **Company lineage view ("family tree").** Companies are the nodes; an arrow X → Y means
    someone from X founded Y. Sized by number of people. This is the clearest picture of how
    Waterloo's ecosystem spawned itself (PixStream → VideoLocus, Aeryon → Clearpath, Avidbots).

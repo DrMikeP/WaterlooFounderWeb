@@ -33,8 +33,12 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] Firestore rules for public collections + rules unit tests
 - [ ] Seed script loading `docs/seed/example-network.json` into emulator and production
 - [ ] `buildPublicGraph` function → `graph.json`
-- [ ] Graph component: d3-force layout, canvas rendering, photos/initials, co-founder and
-      hired-by link styles, company hulls (on-demand), pan/zoom/drag, hover highlight
+- [ ] Graph component: canvas rendering, photos/initials, co-founder and hired-by link
+      styles, pan/zoom/drag, hover highlight
+- [ ] Layout (ARCHITECTURE §2.1): company anchor springs, company attraction by shared
+      people, outsider push-out force, collision; precomputed positions in the snapshot
+- [ ] Bubble Sets company bubbles; on-demand by default, "Always show" toggle (auto for
+      small filtered views); layout quality score for tuning
 - [ ] Person and company side panels; `/p/:slug`, `/c/:slug` deep links
 - [ ] Connection stats in the snapshot and on cards; "Size nodes by"; "Most connected" list
 - [ ] Node encodings: sector-colored ring segments per company founded, tier ring styles,
