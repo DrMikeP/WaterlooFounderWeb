@@ -80,7 +80,8 @@ people_private/{personId}         MEMBERS read; owner + admin write
 
 companies/{companyId}             PUBLIC read
   slug, name, website, logoUrl, foundedYear,
-  status: "active" | "acquired" | "ipo" | "closed", sectors: [string], createdBy, ...
+  status: "active" | "acquired" | "ipo" | "closed", exitYear?, sectors: [string],
+  createdBy, ...
 
 roles/{roleId}                    PUBLIC read (confirmed only, via graph snapshot)
   personId, companyId, kind: "founder" | "employee",
