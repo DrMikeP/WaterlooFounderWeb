@@ -95,6 +95,10 @@ Goal: the map looks full and accurate on the day the first invitations go out.
 - [ ] **(DrMike)** Anthropic API key in Secret Manager (SETUP.md §L), moved up from Phase 8
 - [ ] "Import my history": paste LinkedIn Experience text → Goose proposes roles → member
       reviews and saves (`importHistory` function)
+- [ ] PDF upload option for the import (LinkedIn "Save to PDF")
+- [ ] **(DrMike)** LinkedIn developer app (SETUP.md §M)
+- [ ] "Connect LinkedIn" on the profile page: pulls name and photo with consent, name-mismatch
+      warning
 - [ ] Admin bulk tools: CSV import of companies and rosters, quick "add person + roles" form
 - [ ] **(DrMike)** Pick ~5 founders from different company families for a sprint session;
       together enter histories and hire links (target: 100+ people, 30+ companies)
@@ -147,7 +151,6 @@ Goal: the map looks full and accurate on the day the first invitations go out.
 
 ## Later ideas
 
-- Import from LinkedIn (OpenID Connect) for photo and name
 - Time-lapse export to video/GIF; "Year in review" playback
 - 3D / VR "explore" mode (see PRODUCT_SPEC "3D and VR explore mode")
 - **On hold:** "Mentored" and "Invested in" link types (Endeavor's multiplier-effect idea)

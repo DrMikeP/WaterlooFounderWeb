@@ -139,6 +139,29 @@ Free for well over the number of members we expect.
      --project=waterloofounderweb --data-file=-
    ```
 
+### M. LinkedIn developer app for "Connect LinkedIn" (Phase 6b)
+
+LinkedIn requires every app to be linked to a LinkedIn **Company Page**, so first:
+
+1. On LinkedIn, **For Business → Create a Company Page** for Waterloo Roots (a basic page is
+   fine; you can keep it minimal).
+2. Go to <https://www.linkedin.com/developers/apps> → **Create app**. Name: *Waterloo Roots*.
+   LinkedIn Page: the page from step 1. Add a logo. Accept the terms.
+3. On the page you're asked to **verify** the app with the Company Page: send yourself the
+   verification link and approve it as the page admin.
+4. **Products** tab → request **Sign In with LinkedIn using OpenID Connect** (approved
+   instantly).
+5. **Auth** tab → **Authorized redirect URLs** → add the address Claude gives you (it will
+   look like `https://waterloofounderweb.web.app/api/linkedin/callback`, plus the custom
+   domain later).
+6. Still on **Auth**: copy the **Client ID** and paste it in the thread (it's public). Store
+   the **Client Secret** from Cloud Shell, not in chat:
+
+   ```bash
+   printf '%s' 'PASTE_SECRET_HERE' | gcloud secrets create LINKEDIN_CLIENT_SECRET \
+     --project=waterloofounderweb --data-file=-
+   ```
+
 ---
 
 ## What Claude can't do for you, and why

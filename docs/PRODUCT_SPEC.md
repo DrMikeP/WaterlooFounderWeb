@@ -327,7 +327,8 @@ are a founder. Admins can edit anything.
 ### 4.5b Import my history (seeding helper)
 
 To make entering a career fast, a member can paste the text of their own LinkedIn
-"Experience" section (copied by them; we never scrape LinkedIn). **Goose** turns it into a
+"Experience" section, or upload their LinkedIn profile PDF (LinkedIn → their profile →
+**More → Save to PDF**). We never scrape LinkedIn; the file is read once and not kept. **Goose** turns it into a
 list of proposed roles: company, title, founder/employee, start and end years. It matches
 companies already on the map and proposes new ones. Nothing is saved until the member
 reviews each row (edit, accept, or drop). Hire links ("who hired you") are still added by
@@ -415,13 +416,22 @@ line of code, like a YouTube embed.
 LinkedIn does not allow scraping profile pages, and LinkedIn photo URLs are signed links that
 expire, so we cannot reliably hot-link photos from a LinkedIn URL. Options:
 
-1. **Member uploads a photo** (crop to circle in the browser, stored in Cloud Storage).
-   Simple and reliable. **Recommended for v1.**
-2. **"Import from LinkedIn" button** using *Sign In with LinkedIn using OpenID Connect*. It
-   returns the member's own name, email, and photo with their consent (copied into our
-   storage, because the URL expires). It does **not** return the public profile URL, so the
-   member still pastes that. Requires a LinkedIn developer app. **Recommended for v2.**
+1. **"Connect LinkedIn" button** (planned, Phase 6b) using LinkedIn's official *Sign In with
+   LinkedIn using OpenID Connect*. With the member's consent it returns their **name,
+   email, and profile photo**. We copy the photo into our storage (LinkedIn's photo links
+   expire) and mark the profile "LinkedIn connected". It is a one-time connect from the
+   profile page, not a login method; members still sign in by email link.
+   - What it does **not** give: the public profile URL or work history. LinkedIn's API
+     doesn't offer those to apps like ours, and scraping is against LinkedIn's terms. So the
+     member still pastes their profile URL, and we show a warning if the connected name
+     doesn't match the name on the profile.
+2. **Member uploads a photo** (crop to circle in the browser), for anyone who'd rather not
+   connect LinkedIn.
 3. Unclaimed profiles get an initials avatar until the person joins.
+
+**Work history** comes from the member, not from LinkedIn: they paste their Experience
+section, or upload the PDF that LinkedIn's **"More → Save to PDF"** creates, and Goose
+proposes roles for them to confirm (§4.5b).
 
 The LinkedIn **profile URL** is stored as entered, normalized
 (`https://www.linkedin.com/in/<handle>`), and used as the natural unique key for a person, so
