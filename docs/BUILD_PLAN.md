@@ -127,6 +127,7 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 
 - Import from LinkedIn (OpenID Connect) for photo and name
 - Time-lapse export to video/GIF; "Year in review" playback
+- 3D / VR "explore" mode (see PRODUCT_SPEC "3D and VR explore mode")
 - Bulk CSV import of historical company rosters (admin)
 - Stats page: most prolific "founder factories", spin-out counts
 - Embeddable graph widget for Communitech / Velocity / UW newsletters

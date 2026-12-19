@@ -161,6 +161,20 @@ A play button on the Era slider turns the map into an animation of Waterloo's hi
   the end.
 - Respects reduced-motion settings (shows a year-by-year slideshow instead).
 
+**3D and VR explore mode (after launch)**
+
+A **2D / 3D** switch, plus an **"Enter VR"** button on headsets (Meta Quest, Apple Vision
+Pro) through the browser's WebXR support, so no app install is needed.
+
+- Same data and filters as the 2D map; 2D stays the main working view.
+- 3D layout uses the same forces as §2.1 of ARCHITECTURE.md in three dimensions.
+- Company bubbles become soft translucent clouds and appear only on selection; labels show
+  for the nearest and selected people to stay readable.
+- In VR you can fly through the network, point at a person to see their card, and play the
+  time-lapse with the ecosystem growing around you.
+- Built with three.js via the `react-force-graph` family (it has 2D, 3D, VR and AR
+  versions over the same data).
+
 Bonus idea: a **"Year in review"** playback that only animates the past 12 months of
 additions, which the AI host can post on the board each January.
 
