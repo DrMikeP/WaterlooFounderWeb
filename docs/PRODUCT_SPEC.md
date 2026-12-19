@@ -1,4 +1,6 @@
-# Product spec: Waterloo Founder Web
+# Product spec: Waterloo Roots
+
+Tagline idea: *"Every company has a root node."*
 
 Status: draft for review · Owner: DrMike
 
@@ -83,7 +85,8 @@ The graph is the home page, full-screen, with a small header (site name, search 
 - Pan and zoom; drag nodes; the layout settles with a force simulation.
 - **Hover** a person: highlight their direct connections, fade everything else.
 - **Click** a person: side panel with photo, name, headline, companies (with roles and
-  years), who hired them, who they hired, co-founders, LinkedIn button.
+  years), who hired them, who they hired, co-founders, connection stats (below), LinkedIn
+  button.
 - **Click** a company bubble: side panel listing founders, alumni, and spin-outs.
 - **Search**: type a name or company, the graph flies to it.
 - **"How are we connected?"**: pick two people, the shortest path lights up
@@ -161,6 +164,28 @@ Three principles apply to every filter:
 Filters combine (e.g. "robotics companies, 2005–2015, founders open to advising"). A
 **Reset** button and a few **preset views** sit above the filter panel: *Founders map*,
 *My network*, *Company families*, *Open to advising*.
+
+**Connection stats**
+
+Every person's card shows a few simple counts, computed from confirmed links:
+
+| Stat | Meaning |
+|---|---|
+| **Connections** | Number of distinct people directly linked to them (co-founders, people they hired, people who hired them) |
+| **Co-founders** | Number of people they co-founded with |
+| **Hired** | Number of people on the map they hired |
+| **Companies founded** | Number of companies where they have a founder role |
+| **Roots of** | Number of companies founded by people they hired, directly or down the line. The "Waterloo Roots" stat: how much of the ecosystem grew from them |
+
+Where they show up:
+- On each card, and on the member directory (sortable by Connections or Roots of).
+- A **"Size nodes by"** option on the map: same size (default), Connections, or Roots of.
+- A small **"Most connected"** list in the side panel when nothing is selected, filterable
+  by the current filters (e.g. most connected in robotics).
+- The time-lapse can show counts growing over the years.
+
+Members can hide their stats from the public along with the rest of their profile; there is
+no separate ranking page, to keep it friendly rather than competitive.
 
 **What visitors see about each person:** name, photo, headline (optional), companies and
 roles, connections, LinkedIn link. **Never** email or private fields.
@@ -351,9 +376,9 @@ two members adding "Marc Morin" with the same URL become one node.
 | Q2 | Show unclaimed profiles (non-members) publicly? | **Decided:** yes, as name + LinkedIn only, with a removal link |
 | Q3 | Is one voucher's *yes* enough, or does an admin approve every request too? | **Decided:** voucher yes + admin approve (switchable to auto-approve later) |
 | Q4 | Can non-founders who were hired (e.g. early employees who never founded) appear? | **Decided:** yes, via the Network tier (§4.3) |
-| Q5 | Domain name? (e.g. waterloofounders.ca) | Use the free `waterloofounderweb.web.app` until a domain is bought |
+| Q5 | Domain name? | Candidate: `waterlooroots.ca` (availability not yet checked). Use the free `waterloofounderweb.web.app` until a domain is bought |
 | Q6 | Which address should emails come from? | **Decided:** `hello@<your domain>` once a domain exists |
-| Q7 | Site name for the header? | "Waterloo Founder Web" |
+| Q7 | Site name for the header? | **Decided:** **Waterloo Roots** |
 | Q8 | Should Network members get anything social (their own board, see each other's emails)? | **Decided:** profile-only in v1 |
 | Q9 | Who can confirm a Network member's job? | **Decided:** a founder of that company, or a confirmed coworker there; admin as fallback |
 | Q10 | AI host name and personality? | **Decided:** **Goose**: charismatic, Canadian, friendly and brief, Waterloo-proud, never salesy |

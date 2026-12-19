@@ -36,6 +36,7 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] Graph component: d3-force layout, canvas rendering, photos/initials, co-founder and
       hired-by link styles, company hulls (on-demand), pan/zoom/drag, hover highlight
 - [ ] Person and company side panels; `/p/:slug`, `/c/:slug` deep links
+- [ ] Connection stats in the snapshot and on cards; "Size nodes by"; "Most connected" list
 - [ ] Search box with fly-to
 - [ ] Filter framework: fade-not-remove, filters stored in the URL, reset, presets
 - [ ] Company cluster nodes when zoomed out, expand on click/zoom

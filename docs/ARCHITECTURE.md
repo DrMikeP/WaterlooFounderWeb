@@ -126,6 +126,9 @@ check e.g. `request.auth.token.tier == "founder"`, so no extra document reads pe
 Function rebuilds one `graph.json` whenever people/roles/hires change (debounced), stores it
 in Cloud Storage, and Hosting serves it with CDN caching. The front page loads one file.
 Members load the same snapshot plus a members-only overlay (unconfirmed links).
+The snapshot also carries each person's precomputed connection stats (connections,
+co-founders, hired, companies founded, "roots of" descendant count), so the browser never
+has to walk the whole graph to show them.
 
 ## 4. Backend (Cloud Functions, Node 22, TypeScript)
 
