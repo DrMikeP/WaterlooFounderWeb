@@ -71,10 +71,31 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 ## Phase 6: Member directory and message board
 
 - [ ] `/members` directory with emails, search, filters by company
-- [ ] `/board` threads, replies, +1 reactions, Markdown, edit/delete, admin hide
+- [ ] `/board` threads, replies, +1 reactions, Markdown, edit/delete
+- [ ] Moderator role: hide/restore, lock, mute, report button, moderator queue, action log
+- [ ] Code of conduct pinned post
 - [ ] Notification preferences; instant and daily digest emails; unsubscribe links
 
-## Phase 7: Polish and launch
+## Phase 7: Network (alumni) tier
+
+- [ ] `/network` self sign-up with App Check; claim unclaimed profiles
+- [ ] Pending jobs and one-click confirm emails to founders/confirmed coworkers
+- [ ] 30-day timeout to admin queue
+- [ ] `tier` custom claim; rules so Network members can't reach the board or emails
+- [ ] Graph: founders-plus-hire-paths by default, "Show everyone" toggle, zoom-aware bubbles
+- [ ] "Request founder status" upgrade flow
+
+## Phase 8: AI host
+
+- [ ] **(DrMike)** Anthropic Console account and API key into Secret Manager (SETUP.md §L)
+- [ ] `aiHost/config` in admin console: on/off per duty, instructions, monthly budget
+- [ ] Screening on every post (structured output) → spam auto-hidden, borderline flagged
+- [ ] Welcome posts, weekly conversation starter, long-thread summaries, digest intro
+- [ ] `@host` answers with read-only graph tools
+- [ ] Usage/cost tally and budget stop; "AI" badge; members can mute the host
+- [ ] Privacy page update
+
+## Phase 9: Polish and launch
 
 - [ ] "How are we connected?" shortest path
 - [ ] Company lineage ("family tree") view
@@ -83,7 +104,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] Open Graph share images for `/p/:slug`
 - [ ] **(DrMike)** Custom domain DNS records, email sender domain DNS records
 - [ ] Backups: scheduled Firestore export to a Storage bucket
-- [ ] Invite the first 10–20 founders, gather feedback
+- [ ] Invite the first 10–20 founders, gather feedback (this can happen right after
+      Phase 6; Phases 7–8 don't block a soft launch)
 
 ## Later ideas
 

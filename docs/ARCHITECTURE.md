@@ -28,9 +28,11 @@ tiers. A Blaze (pay-as-you-go) billing plan is required only because Cloud Funct
                      ├─ onLinkWrite → notify & confirm flow
                      ├─ onPostWrite → notifications
                      ├─ dailyDigest (scheduled)
+                     ├─ aiHost* (board triggers + weekly schedule)
                      └─ buildPublicGraph → graph.json snapshot
                              │
-                             └──► Email provider API (Resend), key in Secret Manager
+                             ├──► Email provider API (Resend), key in Secret Manager
+                             └──► Anthropic Claude API (AI host), key in Secret Manager
 ```
 
 ### Why not Cloud Run + Cloud SQL?
@@ -67,18 +69,20 @@ in separate collections.
 ```
 people/{personId}                 PUBLIC read
   slug, name, headline, photoUrl, linkedinUrl (normalized, unique),
-  status: "member" | "unclaimed", hiddenFromPublic: bool,
+  status: "founder" | "network" | "unclaimed", hiddenFromPublic: bool,
   createdBy, createdAt, updatedAt
 
 people_private/{personId}         MEMBERS read; owner + admin write
-  email, joinedAt, notifyPref: "all" | "digest" | "none", isAdmin
+  email, joinedAt, notifyPref: "all" | "digest" | "none",
+  roles: ["moderator", "admin"]   (mirrored into Auth custom claims)
 
 companies/{companyId}             PUBLIC read
   slug, name, website, logoUrl, foundedYear, status, createdBy, ...
 
 roles/{roleId}                    PUBLIC read (confirmed only, via graph snapshot)
   personId, companyId, kind: "founder" | "employee",
-  title?, startYear?, endYear?, addedBy, confirmed: bool, disputed: bool
+  title?, startYear?, endYear?, addedBy, confirmed: bool, disputed: bool,
+  confirmedBy?, confirmRequestedAt?   (Network members' jobs start unconfirmed)
 
 hires/{hireId}                    PUBLIC read (confirmed only, via graph snapshot)
   hirerId, hireeId, companyId, year?, addedBy, confirmed, disputed
@@ -88,19 +92,31 @@ joinRequests/{requestId}          ADMIN read; created only by a Function
   state: "pending" | "vouched" | "approved" | "rejected" | "expired",
   vouchTokenHash, createdAt, decidedBy, decidedAt
 
-posts/{postId}                    MEMBERS read/write
-  authorId, title, body, createdAt, lastActivityAt, replyCount, hidden
-posts/{postId}/replies/{replyId}  MEMBERS read/write
-  authorId, body, createdAt, hidden
+posts/{postId}                    FOUNDERS read/write; moderators hide/lock
+  authorId (or "ai-host"), title, body, createdAt, lastActivityAt, replyCount,
+  hidden, hiddenBy, locked, aiSummary?
+posts/{postId}/replies/{replyId}  FOUNDERS read/write
+  authorId, body, createdAt, hidden, hiddenBy
+
+modQueue/{itemId}                 MODERATORS read/write
+  targetPath, source: "report" | "ai", reason, reportedBy?, state, resolvedBy
+modActions/{actionId}             MODERATORS read; written by Functions only
+  actorId, action: "hide" | "restore" | "lock" | "mute", targetPath, reason, at
+boardMutes/{personId}             MODERATORS write; rules block posting while active
+  until, reason
+aiHost/config                     ADMIN read/write
+  enabled, duties: {welcome, starters, summaries, mentions, screening, digest},
+  instructions, monthlyBudgetUsd
+aiHost/usage-{yyyy-mm}            ADMIN read; Functions write (token and cost tally)
 
 auditLog/{entryId}                ADMIN read; written by Functions only
 publicGraph/current               PUBLIC read; written by Functions only
   version, generatedAt, nodes[], links[], companies[]  (or a JSON file in Storage)
 ```
 
-**Membership check in rules:** a Function sets a custom claim `member: true` (and
-`admin: true`) on the user's Auth token when they are approved. Rules check
-`request.auth.token.member == true`, so no extra document reads per request.
+**Membership check in rules:** a Function sets custom claims on the user's Auth token:
+`tier: "founder" | "network"`, plus `moderator: true` / `admin: true` where granted. Rules
+check e.g. `request.auth.token.tier == "founder"`, so no extra document reads per request.
 
 **Public graph snapshot:** Instead of every visitor reading thousands of small documents, a
 Function rebuilds one `graph.json` whenever people/roles/hires change (debounced), stores it
@@ -120,11 +136,36 @@ Members load the same snapshot plus a members-only overlay (unconfirmed links).
 | `dailyDigest` | Scheduler, 8:00 America/Toronto | Digest email of new posts |
 | `buildPublicGraph` | Called by triggers, debounced | Write `graph.json` |
 | `mergePeople` / `mergeCompanies` | Callable, admin only | Merge duplicates |
+| `submitNetworkSignup` | Callable, App Check enforced | Create Network person (or claim unclaimed), pending roles, email confirmers |
+| `respondToJobConfirm` | HTTPS (signed one-time token) | Founder/coworker confirms or rejects a Network member's job |
+| `requestFounderUpgrade` | Callable, Network members | Start the vouch flow for promotion to founder |
+| `moderate` | Callable, moderators | Hide/restore/lock/mute with reason; writes `modActions` |
+| `aiHostOnPost` | Firestore trigger on posts/replies | Screen the post; answer `@host` mentions; summarize long threads |
+| `aiHostOnMemberJoin` | Firestore trigger on people (status → founder) | Welcome post |
+| `aiHostWeekly` | Scheduler, Monday 9:00 America/Toronto | Conversation starter |
 
 **Email:** [Resend](https://resend.com) (simple API, generous free tier, React email
 templates). SendGrid or Postmark are fine alternatives. The API key lives in Google
 **Secret Manager** and is read by Functions at runtime. Login links are sent by Firebase
 Auth itself, and we customize its template and sender domain.
+
+**AI host:** Anthropic's Claude API through the official TypeScript SDK
+(`@anthropic-ai/sdk`), called from the `aiHost*` functions.
+
+- Model: `claude-opus-5-5` (Anthropic's current default). Effort `low` for screening,
+  `medium` for welcomes, summaries and `@host` answers.
+- Screening returns a **structured output** (JSON schema: `verdict: ok | flag | spam`,
+  `reason`), so the function never parses free text.
+- `@host` answers use **tool use** with read-only tools over our own data
+  (`searchPeople`, `getPerson`, `getCompany`, `shortestPath`), backed by the graph snapshot.
+- The system prompt (persona, code of conduct, guardrails) is stable and **prompt-cached**.
+- Refusal handling: check `stop_reason` and use the API's server-side `fallbacks` option.
+- The API key lives in Secret Manager as `ANTHROPIC_API_KEY`.
+- Cost ballpark at Opus 5.5 rates ($4 / $20 per million input/output tokens): screening a
+  post is roughly 1–2¢, an `@host` answer a few cents. For a board with ~20 posts a day,
+  that's about **$10–20/month**. The monthly budget in `aiHost/config` is a hard stop. If
+  that's more than you want, routine screening can move to a cheaper model (Claude Haiku
+  5.5) later, but that's your call.
 
 **Region:** `northamerica-northeast2` (Toronto) for Firestore, Storage, and Functions to keep
 data in Canada. If a Firebase feature we need is not available there at setup time, fall back

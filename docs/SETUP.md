@@ -106,7 +106,7 @@ This creates a deploy-only service account and lets **only** the GitHub reposito
      --project=waterloofounderweb --data-file=-
    ```
 
-### I. Custom domain for the website (Phase 7)
+### I. Custom domain for the website (Phase 9)
 
 1. Firebase console → **Hosting** → **Add custom domain** → enter the domain.
 2. Add the DNS records it shows at your registrar. Certificates are automatic (can take a
@@ -125,6 +125,19 @@ Free for well over the number of members we expect.
 
 1. Firebase console → **App Check** → register the web app with **reCAPTCHA Enterprise**.
    Claude will give exact values when we get there.
+
+### L. Anthropic API key for the AI host (Phase 8)
+
+1. Create an account at <https://platform.claude.com> (the Claude Console; separate from a
+   claude.ai subscription) and add a payment method.
+2. **Settings → Limits**: set a monthly spend limit (e.g. $30).
+3. **API Keys → Create key**, name it `waterloofounderweb-host`. Don't paste it in chat;
+   store it from Cloud Shell:
+
+   ```bash
+   printf '%s' 'PASTE_KEY_HERE' | gcloud secrets create ANTHROPIC_API_KEY \
+     --project=waterloofounderweb --data-file=-
+   ```
 
 ---
 
