@@ -97,7 +97,7 @@ joinRequests/{requestId}          ADMIN read; created only by a Function
   vouchTokenHash, createdAt, decidedBy, decidedAt
 
 posts/{postId}                    FOUNDERS read/write; moderators hide/lock
-  authorId (or "ai-host"), title, body, createdAt, lastActivityAt, replyCount,
+  authorId (or "goose", the AI host), title, body, createdAt, lastActivityAt, replyCount,
   hidden, hiddenBy, locked, aiSummary?
 posts/{postId}/replies/{replyId}  FOUNDERS read/write
   authorId, body, createdAt, hidden, hiddenBy
@@ -144,7 +144,7 @@ Members load the same snapshot plus a members-only overlay (unconfirmed links).
 | `respondToJobConfirm` | HTTPS (signed one-time token) | Founder/coworker confirms or rejects a Network member's job |
 | `requestFounderUpgrade` | Callable, Network members | Start the vouch flow for promotion to founder |
 | `moderate` | Callable, moderators | Hide/restore/lock/mute with reason; writes `modActions` |
-| `aiHostOnPost` | Firestore trigger on posts/replies | Screen the post; answer `@host` mentions; summarize long threads |
+| `aiHostOnPost` | Firestore trigger on posts/replies | Screen the post; answer `@goose` mentions; summarize long threads |
 | `aiHostOnMemberJoin` | Firestore trigger on people (status → founder) | Welcome post |
 | `aiHostWeekly` | Scheduler, Monday 9:00 America/Toronto | Conversation starter |
 
@@ -157,16 +157,16 @@ Auth itself, and we customize its template and sender domain.
 (`@anthropic-ai/sdk`), called from the `aiHost*` functions.
 
 - Model: `claude-opus-5-5` (Anthropic's current default). Effort `low` for screening,
-  `medium` for welcomes, summaries and `@host` answers.
+  `medium` for welcomes, summaries and `@goose` answers.
 - Screening returns a **structured output** (JSON schema: `verdict: ok | flag | spam`,
   `reason`), so the function never parses free text.
-- `@host` answers use **tool use** with read-only tools over our own data
+- `@goose` answers use **tool use** with read-only tools over our own data
   (`searchPeople`, `getPerson`, `getCompany`, `shortestPath`), backed by the graph snapshot.
 - The system prompt (persona, code of conduct, guardrails) is stable and **prompt-cached**.
 - Refusal handling: check `stop_reason` and use the API's server-side `fallbacks` option.
 - The API key lives in Secret Manager as `ANTHROPIC_API_KEY`.
 - Cost ballpark at Opus 5.5 rates ($4 / $20 per million input/output tokens): screening a
-  post is roughly 1–2¢, an `@host` answer a few cents. For a board with ~20 posts a day,
+  post is roughly 1–2¢, an `@goose` answer a few cents. For a board with ~20 posts a day,
   that's about **$10–20/month**. The monthly budget in `aiHost/config` is a hard stop. If
   that's more than you want, routine screening can move to a cheaper model (Claude Haiku
   5.5) later, but that's your call.

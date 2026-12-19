@@ -90,14 +90,14 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] Graph: founders-plus-hire-paths by default, "Show everyone" toggle, zoom-aware bubbles
 - [ ] "Request founder status" upgrade flow
 
-## Phase 8: AI host
+## Phase 8: AI host (Goose)
 
 - [ ] **(DrMike)** Anthropic Console account and API key into Secret Manager (SETUP.md §L)
 - [ ] `aiHost/config` in admin console: on/off per duty, instructions, monthly budget
 - [ ] Screening on every post (structured output) → spam auto-hidden, borderline flagged
 - [ ] Welcome posts, weekly conversation starter, long-thread summaries, digest intro
-- [ ] `@host` answers with read-only graph tools
-- [ ] Usage/cost tally and budget stop; "AI" badge; members can mute the host
+- [ ] `@goose` answers with read-only graph tools
+- [ ] Usage/cost tally and budget stop; "AI" badge; members can mute Goose
 - [ ] Privacy page update
 
 ## Phase 9: Polish and launch

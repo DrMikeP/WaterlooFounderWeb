@@ -39,7 +39,7 @@ for the graph view: if this reads clearly on screen, the design works.
 | Founder member | An approved Waterloo founder (invitation + vouch) | Everything a Network member can, plus: add people and companies, confirm Network members' jobs at their companies, see the member directory with emails, read and post on the message board, vouch for invitation requests |
 | Moderator | Founder members appointed by an admin | Everything a founder can, plus: hide/restore posts, lock threads, review the AI host's flags, warn or mute a member on the board |
 | Admin | DrMike (plus anyone he promotes) | Everything a moderator can, plus: approve or reject requests, edit or merge any person or company, promote moderators and admins, configure the AI host |
-| AI host | An AI account on the board, clearly labeled as AI | Welcomes new members, posts conversation starters, summarizes threads, answers `@host` questions, flags posts for moderators (see §4.9). Cannot see emails or take admin actions |
+| AI host (Goose) | An AI account on the board, clearly labeled as AI | Welcomes new members, posts conversation starters, summarizes threads, answers `@goose` questions, flags posts for moderators (see §4.9). Cannot see emails or take admin actions |
 
 Throughout this doc, "member" with no qualifier means **founder member**.
 
@@ -277,7 +277,7 @@ One shared board for founder members.
 
 ### 4.9 AI host for the board
 
-An AI account (working name **"Host"**, shown with an "AI" badge on every post) that keeps
+An AI account named **Goose** (shown with an "AI" badge on every post; Canadian, cheeky, and it flies in formation, like a network) that keeps
 the board lively and tidy. It is built on Anthropic's Claude API and runs in our Cloud
 Functions. Humans stay in charge: the AI **never deletes or hides anything on its own**
 except obvious spam, and a moderator can undo that with one click.
@@ -287,7 +287,7 @@ except obvious spam, and a moderator can undo that with one click.
 | Welcome | A founder joins | Posts a short welcome that says who they are and how they connect to people already on the board (from the graph: "Ryan was hired at Aeryon by DrMike") |
 | Conversation starters | Weekly (e.g. Monday 9:00 Toronto) | One question or prompt for the community, drawn from recent activity and the network (anniversaries, new spin-outs, a quiet company) |
 | Thread summaries | A thread passes ~20 replies, or on request | A short "where this landed" summary at the top of the thread |
-| `@host` questions | A member mentions `@host` | Answers questions about the network ("who from PixStream went on to found companies?") using read-only lookups on the graph data; says so when it doesn't know |
+| `@goose` questions | A member mentions `@goose` | Answers questions about the network ("who from PixStream went on to found companies?") using read-only lookups on the graph data; says so when it doesn't know |
 | Screening | Every new post and reply | Checks against the code of conduct. Clear spam is hidden at once and flagged; anything borderline is left visible and flagged for a moderator with a one-line reason |
 | Digest | Daily, with the email digest | Writes the short intro paragraph for the digest email |
 
@@ -343,19 +343,19 @@ two members adding "Marc Morin" with the same URL become one node.
 - No native mobile app (the site is responsive).
 - No automated LinkedIn scraping.
 
-## 8. Open questions for DrMike
+## 8. Questions and decisions
 
-| # | Question | Default if no answer |
+| # | Question | Decision, or default while open |
 |---|---|---|
-| Q1 | Who counts as a "Waterloo founder"? Founded in Waterloo Region, or UW/WLU alumni founding anywhere, or worked at a Waterloo startup? | Founded or co-founded a tech company based in Waterloo Region |
-| Q2 | Show unclaimed profiles (non-members) publicly? | Yes, as name + LinkedIn only, with a removal link |
-| Q3 | Is one voucher's *yes* enough, or does an admin approve every request too? | Voucher yes + admin approve (switchable to auto-approve later) |
+| Q1 | Who counts as a "Waterloo founder"? Founded in Waterloo Region, or UW/WLU alumni founding anywhere, or worked at a Waterloo startup? | **Decided:** founded or co-founded a tech company based in Waterloo Region |
+| Q2 | Show unclaimed profiles (non-members) publicly? | **Decided:** yes, as name + LinkedIn only, with a removal link |
+| Q3 | Is one voucher's *yes* enough, or does an admin approve every request too? | **Decided:** voucher yes + admin approve (switchable to auto-approve later) |
 | Q4 | Can non-founders who were hired (e.g. early employees who never founded) appear? | **Decided:** yes, via the Network tier (§4.3) |
 | Q5 | Domain name? (e.g. waterloofounders.ca) | Use the free `waterloofounderweb.web.app` until a domain is bought |
-| Q6 | Which address should emails come from? | `hello@<your domain>` once a domain exists |
+| Q6 | Which address should emails come from? | **Decided:** `hello@<your domain>` once a domain exists |
 | Q7 | Site name for the header? | "Waterloo Founder Web" |
 | Q8 | Should Network members get anything social (their own board, see each other's emails)? | **Decided:** profile-only in v1 |
 | Q9 | Who can confirm a Network member's job? | **Decided:** a founder of that company, or a confirmed coworker there; admin as fallback |
-| Q10 | AI host name and personality? | "Host", friendly and brief, Waterloo-proud, never salesy |
-| Q11 | Should "Open to" tags be visible to the public, or only to members? | Members only; each person can choose to make theirs public |
-| Q12 | Message board filters? | Topic tags, threads I follow, mentions of me, posts by people in my network |
+| Q10 | AI host name and personality? | **Decided:** **Goose**: charismatic, Canadian, friendly and brief, Waterloo-proud, never salesy |
+| Q11 | Should "Open to" tags be visible to the public, or only to members? | **Decided:** members only; each person can choose to make theirs public |
+| Q12 | Message board filters? | **Decided:** topic tags, threads I follow, mentions of me, posts by people in my network |
