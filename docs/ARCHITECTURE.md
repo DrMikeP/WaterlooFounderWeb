@@ -69,6 +69,8 @@ in separate collections.
 ```
 people/{personId}                 PUBLIC read
   slug, name, headline, photoUrl, linkedinUrl (normalized, unique),
+  openTo: ["advising" | "investing" | "cofounding" | "being-hired" | "hiring"],
+  openToPublic: bool,
   status: "founder" | "network" | "unclaimed", hiddenFromPublic: bool,
   createdBy, createdAt, updatedAt
 
@@ -77,7 +79,8 @@ people_private/{personId}         MEMBERS read; owner + admin write
   roles: ["moderator", "admin"]   (mirrored into Auth custom claims)
 
 companies/{companyId}             PUBLIC read
-  slug, name, website, logoUrl, foundedYear, status, createdBy, ...
+  slug, name, website, logoUrl, foundedYear,
+  status: "active" | "acquired" | "ipo" | "closed", sectors: [string], createdBy, ...
 
 roles/{roleId}                    PUBLIC read (confirmed only, via graph snapshot)
   personId, companyId, kind: "founder" | "employee",

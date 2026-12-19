@@ -107,6 +107,33 @@ Recommendation: ship the **people graph with on-demand bubbles** first, add the 
 lineage view** right after (it is cheap once the data exists), and treat the timeline as a
 stretch goal.
 
+**Filters and focus** (keeping a large map readable)
+
+Three principles apply to every filter:
+
+- **Fade, don't remove.** Whatever is outside the filter fades to ~10% opacity, so context
+  stays visible. A "hide faded" switch removes it entirely when wanted.
+- **Detail grows with zoom.** Zoomed out, each company collapses into one **cluster node**
+  (sized by headcount, labeled with the company name); clicking or zooming in expands it into
+  its people. This keeps a few thousand people readable.
+- **Every view is a URL.** All filter settings live in the address
+  (e.g. `/?focus=pixstream&family=1&era=1998-2008`), so any view can be shared or bookmarked.
+
+| Filter | What it shows | Notes |
+|---|---|---|
+| **My network** | Centered on a person, with a 1 / 2 / 3-hop slider | Default view for signed-in members (centered on themselves). Visitors can do it from any person's card |
+| **Company family** | A company's founders and alumni, plus every company they went on to found, across generations | "Everything that came out of PixStream." Uses the derived spin-out links |
+| **How are we connected** | Shortest path between two chosen people | Shows the chain as steps in the side panel too |
+| **Who** | Founders only / + Network members / + people not yet on the site | Public default: founders, plus Network people on a hire path between founders |
+| **Link type** | Co-founder links, hire links, or both | |
+| **Era** | A year-range slider; shows people and links active in that range | Uses role start/end years; undated roles are shown with a "no dates" marker |
+| **Sector and status** | Companies tagged with a sector (robotics, video, AI, fintech, health, ...) and a status (active, acquired, IPO, closed) | Multi-select chips |
+| **Open to** | People who marked themselves open to advising, investing, co-founding, being hired, or hiring | Likely the most useful for real connections. Members-only filter by default (see Q11) |
+
+Filters combine (e.g. "robotics companies, 2005–2015, founders open to advising"). A
+**Reset** button and a few **preset views** sit above the filter panel: *Founders map*,
+*My network*, *Company families*, *Open to advising*.
+
 **What visitors see about each person:** name, photo, headline (optional), companies and
 roles, connections, LinkedIn link. **Never** email or private fields.
 
@@ -182,6 +209,8 @@ zoomed in or when a company is selected.
   + LinkedIn URL), at which company, year.
 - **People who hired me**: same, reversed.
 - **My co-founders**: implied by founder roles; shown and editable from the company page.
+- **Open to**: optional tags (advising, investing, co-founding, being hired, hiring).
+- **Company tags** (on company pages, editable by its founders): sector(s) and status.
 - Live preview of how they appear on the graph.
 
 Members can also edit **unclaimed profiles they created**, and **company pages** where they
@@ -297,6 +326,8 @@ two members adding "Marc Morin" with the same URL become one node.
 | Q5 | Domain name? (e.g. waterloofounders.ca) | Use the free `waterloofounderweb.web.app` until a domain is bought |
 | Q6 | Which address should emails come from? | `hello@<your domain>` once a domain exists |
 | Q7 | Site name for the header? | "Waterloo Founder Web" |
-| Q8 | Should Network members get anything social (their own board, see each other's emails)? | Profile-only in v1 |
-| Q9 | Who can confirm a Network member's job? | A founder of that company, or a confirmed coworker there; admin as fallback |
+| Q8 | Should Network members get anything social (their own board, see each other's emails)? | **Decided:** profile-only in v1 |
+| Q9 | Who can confirm a Network member's job? | **Decided:** a founder of that company, or a confirmed coworker there; admin as fallback |
 | Q10 | AI host name and personality? | "Host", friendly and brief, Waterloo-proud, never salesy |
+| Q11 | Should "Open to" tags be visible to the public, or only to members? | Members only; each person can choose to make theirs public |
+| Q12 | Message board filters? | Topic tags, threads I follow, mentions of me, posts by people in my network |

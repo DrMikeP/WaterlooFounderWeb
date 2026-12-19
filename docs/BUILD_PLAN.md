@@ -37,6 +37,9 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
       hired-by link styles, company hulls (on-demand), pan/zoom/drag, hover highlight
 - [ ] Person and company side panels; `/p/:slug`, `/c/:slug` deep links
 - [ ] Search box with fly-to
+- [ ] Filter framework: fade-not-remove, filters stored in the URL, reset, presets
+- [ ] Company cluster nodes when zoomed out, expand on click/zoom
+- [ ] Filters: My network (hop slider), Who, Link type
 - [ ] Mobile layout check
 
 **Review checkpoint (DrMike):** does the graph read well? Adjust styles before building on it.
@@ -56,7 +59,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 - [ ] My companies (create/pick company, founder/employee, years)
 - [ ] People I hired / people who hired me (pick existing, or create unclaimed profile)
 - [ ] Confirm/dispute flow for links involving another member (`onLinkWrite`)
-- [ ] Company page editing for founders
+- [ ] Company page editing for founders (incl. sector tags and status)
+- [ ] "Open to" tags on profiles
 - [ ] Graph rebuild on change; members see unconfirmed links dashed
 
 ## Phase 5: Invitations
@@ -98,7 +102,8 @@ Goal: the front page shows the PixStream / Aeryon / Clearpath / Avidbots / Video
 ## Phase 9: Polish and launch
 
 - [ ] "How are we connected?" shortest path
-- [ ] Company lineage ("family tree") view
+- [ ] Company lineage ("family tree") view and Company family filter
+- [ ] Era slider, Sector/status chips, Open to filter (data fields added in Phase 4)
 - [ ] Admin: merge duplicates, audit log, resolve disputes
 - [ ] Privacy and terms pages; "this is me, remove" flow for unclaimed profiles
 - [ ] Open Graph share images for `/p/:slug`
